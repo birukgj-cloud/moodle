@@ -104,10 +104,10 @@ def credentials():
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-def pytest_runtest_makereport(item, _call):
+def pytest_runtest_makereport(item, call):  # noqa: ARG001
     """
     Take screenshot on test failure.
-    '_call' parameter is required by pytest hook signature but intentionally unused.
+    The 'call' parameter is required by pytest hook signature but not used.
     """
     outcome = yield
     report = outcome.get_result()
